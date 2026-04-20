@@ -1,18 +1,23 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
+import os
 
 app = Flask(__name__)
+
+# Configuração do Banco de Dados
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blog.db'
-app.config['SECRET_KEY'] = 'chave_secreta_espalhafatos'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SECRET_KEY'] = 'uma-chave-muito-segura'
+
 db = SQLAlchemy(app)
 
-# Modelo do Banco de Dados
+# Modelo para as postagens
 class Postagem(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     titulo = db.Column(db.String(100), nullable=False)
     conteudo = db.Column(db.Text, nullable=False)
 
-# Criar o banco de dados
+# Cria o banco de dados se não existir
 with app.app_context():
     db.create_all()
 
@@ -36,12 +41,6 @@ def escrever():
         db.session.commit()
         return redirect(url_for('home'))
     return render_template('escrever.html')
-
-@app.route('/limpar_banco')
-def limpar_banco():
-    Postagem.query.delete()
-    db.session.commit()
-    return "Banco de dados limpo! <a href='/'>Voltar</a>"
 
 if __name__ == '__main__':
     app.run(debug=True)

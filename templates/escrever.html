@@ -3,26 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escrever Nova História - Espalhafatos</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Escrever História - Espalhafatos</title>
     <style>
-        .form-container { max-width: 600px; margin: 50px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-family: sans-serif; }
-        textarea { height: 200px; resize: vertical; }
-        button { background-color: #007bff; color: white; border: none; padding: 15px 25px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 16px; }
-        button:hover { background-color: #0056b3; }
-        .back-link { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; }
+        body { font-family: sans-serif; background-color: #f0f8ff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 90%; max-width: 500px; }
+        h2 { color: #007bff; margin-top: 0; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        textarea { height: 150px; }
+        button { background: #007bff; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        a { display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; }
     </style>
 </head>
-<body style="background-color: #f0f8ff; font-family: sans-serif;">
-    <div class="form-container">
-        <h2 style="color: #007bff; text-align: center;">Nova História</h2>
+<body>
+    <div class="box">
+        <h2>Nova História</h2>
         <form method="POST">
-            <input type="text" name="titulo" placeholder="Título da História" required>
-            <textarea name="conteudo" placeholder="Escreva aqui a sua história..." required></textarea>
+            <input type="text" name="titulo" placeholder="Título da história" required>
+            <textarea name="conteudo" placeholder="Conte a sua história aqui..." required></textarea>
             <button type="submit">Publicar no Blog</button>
         </form>
-        <a href="/" class="back-link">← Cancelar e Voltar</a>
+        <a href="/">← Voltar</a>
     </div>
 </body>
 </html>
