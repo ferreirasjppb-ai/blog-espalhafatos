@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidade - Blog Espalhafatos</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; background-color: #e3f2fd; color: #333; }
+        nav { background: #1976d2; padding: 15px; border-radius: 8px; margin-bottom: 30px; display: flex; justify-content: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { color: #1976d2; }
+        .form-comentario { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        button { background: #1976d2; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; }
+        .comentario-item { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #1976d2; }
+        .comentario-nome { font-weight: bold; color: #1976d2; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Início</a>
+        <a href="/diagnostico">Nossa História</a>
+        <a href="/comentarios">Comunidade</a>
+    </nav>
+    <header>
+        <h1>Blog Espalhafatos</h1>
+        <p>Deixe sua mensagem para Aurora e Sírius!</p>
+    </header>
+    <main>
+        <section class="form-comentario">
+            <form method="POST">
+                <input type="text" name="nome" placeholder="Seu nome" required>
+                <textarea name="mensagem" rows="4" placeholder="Sua mensagem..." required></textarea>
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </section>
+        <section class="lista-comentarios">
+            {% for c in comentarios %}
+            <div class="comentario-item">
+                <span class="comentario-nome">{{ c.nome }} disse:</span>
+                <p>{{ c.mensagem }}</p>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

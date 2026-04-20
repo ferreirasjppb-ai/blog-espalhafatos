@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Escrita - Blog Espalha Fatos</title>
+    <style>
+        body { font-family: sans-serif; background-color: #e3f2fd; padding: 40px; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; max-width: 600px; margin: auto; }
+        input, textarea { width: 100%; margin-bottom: 15px; padding: 10px; border-radius: 4px; border: 1px solid #ccc; }
+        button { background-color: #1976d2; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Nova Postagem no Blog</h1>
+        <form method="POST">
+            <input type="text" name="titulo" placeholder="Título da Postagem" required>
+            <textarea name="conteudo" rows="10" placeholder="Escreva o texto aqui..." required></textarea>
+            <button type="submit">Publicar no Blog</button>
+        </form>
+        <br>
+        <a href="/">Voltar ao site</a>
+    </div>
+</body>
+</html>
